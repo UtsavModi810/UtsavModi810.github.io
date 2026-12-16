@@ -1,5 +1,5 @@
 User-Agent: *
 Allow: /
-Disallow: /api/
+Disallow: /templates/
 
-Sitemap: https://utsavmodi.dev/sitemap.xml
+Sitemap: https://utsavmodi810.github.io/sitemap.xml
