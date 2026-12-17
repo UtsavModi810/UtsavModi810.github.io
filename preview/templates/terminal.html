@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept A — Code Editor — portfolio template</title>
+<!-- Portfolio template designed by Utsav Modi. Replace the placeholder content with your own. -->
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07090D}
+a{color:#79C0FF}a:hover{color:#A5D6FF}
+@keyframes blink{50%{opacity:0}}
+.cur{animation:blink 1s steps(1) infinite}
+</style>
+</head>
+<body>
+<div style="width: 100%; min-height: 100vh; box-sizing: border-box; background: #07090D; padding: 32px 20px; font-family: 'JetBrains Mono', ui-monospace, monospace; color: #D7DEE8; font-size: 15px; line-height: 1.7">
+<div style="max-width: 1280px; margin: 0 auto; border: 1px solid #2A313C; border-radius: 14px; overflow: hidden; background: #0E1116">
+
+<!-- title bar -->
+<div style="display: flex; align-items: center; gap: 16px; padding: 12px 16px; background: #161B22; border-bottom: 1px solid #2A313C">
+<div style="display: flex; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #FF5F57"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #28C840"></span></div>
+<p style="margin: 0; flex: 1; text-align: center; font-size: 13px; color: #8B949E">[yourname] — ~/portfolio — zsh</p>
+<span style="width: 52px"></span>
+</div>
+
+<!-- tabs -->
+<nav aria-label="Sections" style="display: flex; flex-wrap: wrap; background: #0B0E13; border-bottom: 1px solid #2A313C; font-size: 13px">
+<a href="#readme" style="padding: 12px 20px; color: #E6EDF3; text-decoration: none; background: #0E1116; border-top: 2px solid #7EE787; border-right: 1px solid #2A313C">README.md</a>
+<a href="#projects" style="padding: 12px 20px; color: #8B949E; text-decoration: none; border-right: 1px solid #2A313C">projects.json</a>
+<a href="#experience" style="padding: 12px 20px; color: #8B949E; text-decoration: none; border-right: 1px solid #2A313C">experience.log</a>
+<a href="#skills" style="padding: 12px 20px; color: #8B949E; text-decoration: none; border-right: 1px solid #2A313C">package.json</a>
+<a href="#contact" style="padding: 12px 20px; color: #8B949E; text-decoration: none; border-right: 1px solid #2A313C">contact.sh</a>
+</nav>
+
+<div style="display: flex; flex-wrap: wrap">
+
+<!-- explorer -->
+<aside style="flex: 1 1 220px; box-sizing: border-box; padding: 20px 16px; background: #0B0E13; border-right: 1px solid #2A313C; font-size: 13px; line-height: 2">
+<p style="margin: 0 0 8px; color: #8B949E; letter-spacing: 0.1em; font-size: 11px">EXPLORER</p>
+<p style="margin: 0; color: #E6EDF3">▾ portfolio</p>
+<div style="padding-left: 16px; display: flex; flex-direction: column">
+<a href="#readme" style="color: #E6EDF3; text-decoration: none; background: #1C2330; border-radius: 4px; padding: 0 6px">◆ README.md</a>
+<a href="#projects" style="color: #FFA657; text-decoration: none; padding: 0 6px">{ } projects.json</a>
+<a href="#experience" style="color: #8B949E; text-decoration: none; padding: 0 6px">≡ experience.log</a>
+<a href="#skills" style="color: #7EE787; text-decoration: none; padding: 0 6px">{ } package.json</a>
+<a href="#contact" style="color: #D2A8FF; text-decoration: none; padding: 0 6px">$ contact.sh</a>
+<span style="color: #8B949E; padding: 0 6px">▸ assets</span>
+</div>
+<div style="margin-top: 28px; border: 1px solid #2A313C; border-radius: 8px; padding: 12px; background: #0E1116">
+<div data-picture-slot="" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 6px; background: #1C2330; display: flex; align-items: center; justify-content: center; color: #8B949E; font-size: 12px">avatar.png</div>
+</div>
+</aside>
+
+<!-- editor -->
+<main style="flex: 999 1 600px; min-width: 0; box-sizing: border-box; padding: 48px 48px 32px">
+
+<section id="readme" style="display: flex; flex-direction: column; gap: 18px; padding-bottom: 64px">
+<p style="margin: 0; color: #8B949E">// hello, world — thanks for stopping by</p>
+<h1 style="margin: 0; font-size: clamp(44px, 6.5vw, 84px); font-weight: 800; line-height: 1.02; letter-spacing: -0.04em; color: #F0F6FC">[Your Name]<span class="cur" style="color: #7EE787">_</span></h1>
+<p style="margin: 0; font-size: 18px"><span style="color: #FF7B72">const</span> <span style="color: #79C0FF">role</span> = <span style="color: #A5D6FF">"[Full-Stack Developer]"</span>;</p>
+<p style="margin: 0; font-size: 18px"><span style="color: #FF7B72">const</span> <span style="color: #79C0FF">location</span> = <span style="color: #A5D6FF">"[City, Country]"</span>;</p>
+<p style="margin: 0; max-width: 640px; color: #B1BAC4; font-family: system-ui, sans-serif; font-size: 18px; line-height: 1.6">I turn ideas into fast, reliable web products — [one line on what you love building and who you build it for].</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
+<a href="#projects" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; background: #7EE787; color: #07090D; text-decoration: none; font-weight: 700">&gt; view_projects()</a>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; border: 1px solid #3D4654; color: #E6EDF3; text-decoration: none; font-weight: 500">&gt; download_cv()</a>
+</div>
+</section>
+
+<section id="projects" style="padding-bottom: 64px">
+<p style="margin: 0 0 24px; color: #8B949E">// ───── projects.json ─────────────────</p>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<article style="flex: 1 1 300px; min-width: 0; border: 1px solid #2A313C; border-radius: 12px; background: #11161D; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div data-picture-slot="" style="width: 100%; aspect-ratio: 16 / 10; border-radius: 8px; background: #1C2330; display: flex; align-items: center; justify-content: center; color: #8B949E; font-size: 12px">project-1.png</div>
+<div style="font-size: 14px; line-height: 1.8"><span style="color: #8B949E">{</span><br>&nbsp;&nbsp;<span style="color: #79C0FF">"name"</span>: <span style="color: #A5D6FF">"[Project One]"</span>,<br>&nbsp;&nbsp;<span style="color: #79C0FF">"stack"</span>: [<span style="color: #A5D6FF">"[Next.js]"</span>, <span style="color: #A5D6FF">"[Node]"</span>],<br>&nbsp;&nbsp;<span style="color: #79C0FF">"about"</span>: <span style="color: #A5D6FF">"[What it does]"</span><br><span style="color: #8B949E">}</span></div>
+<div style="display: flex; gap: 18px; font-size: 13px"><a href="#">live ↗</a><a href="#">github ↗</a></div>
+</article>
+<article style="flex: 1 1 300px; min-width: 0; border: 1px solid #2A313C; border-radius: 12px; background: #11161D; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div data-picture-slot="" style="width: 100%; aspect-ratio: 16 / 10; border-radius: 8px; background: #1C2330; display: flex; align-items: center; justify-content: center; color: #8B949E; font-size: 12px">project-2.png</div>
+<div style="font-size: 14px; line-height: 1.8"><span style="color: #8B949E">{</span><br>&nbsp;&nbsp;<span style="color: #79C0FF">"name"</span>: <span style="color: #A5D6FF">"[Project Two]"</span>,<br>&nbsp;&nbsp;<span style="color: #79C0FF">"stack"</span>: [<span style="color: #A5D6FF">"[React]"</span>, <span style="color: #A5D6FF">"[Firebase]"</span>],<br>&nbsp;&nbsp;<span style="color: #79C0FF">"about"</span>: <span style="color: #A5D6FF">"[What it does]"</span><br><span style="color: #8B949E">}</span></div>
+<div style="display: flex; gap: 18px; font-size: 13px"><a href="#">live ↗</a><a href="#">github ↗</a></div>
+</article>
+<article style="flex: 1 1 300px; min-width: 0; border: 1px solid #2A313C; border-radius: 12px; background: #11161D; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div data-picture-slot="" style="width: 100%; aspect-ratio: 16 / 10; border-radius: 8px; background: #1C2330; display: flex; align-items: center; justify-content: center; color: #8B949E; font-size: 12px">project-3.png</div>
+<div style="font-size: 14px; line-height: 1.8"><span style="color: #8B949E">{</span><br>&nbsp;&nbsp;<span style="color: #79C0FF">"name"</span>: <span style="color: #A5D6FF">"[Project Three]"</span>,<br>&nbsp;&nbsp;<span style="color: #79C0FF">"stack"</span>: [<span style="color: #A5D6FF">"[TypeScript]"</span>, <span style="color: #A5D6FF">"[AWS]"</span>],<br>&nbsp;&nbsp;<span style="color: #79C0FF">"about"</span>: <span style="color: #A5D6FF">"[What it does]"</span><br><span style="color: #8B949E">}</span></div>
+<div style="display: flex; gap: 18px; font-size: 13px"><a href="#">live ↗</a><a href="#">github ↗</a></div>
+</article>
+</div>
+</section>
+
+<section id="experience" style="padding-bottom: 64px">
+<p style="margin: 0 0 24px; color: #8B949E">// ───── $ git log --career ────────────</p>
+<div style="display: flex; flex-direction: column; gap: 28px; font-size: 14px">
+<div><p style="margin: 0; color: #E3B341">commit a1f9e2c <span style="color: #7EE787">(HEAD -&gt; present)</span></p><p style="margin: 0; color: #8B949E">Date: [2023 — Now]</p><p style="margin: 6px 0 0 24px; color: #E6EDF3; font-weight: 700">[Job Title] @ [Company]</p><p style="margin: 0 0 0 24px; color: #B1BAC4">[What you shipped and the impact it had.]</p></div>
+<div><p style="margin: 0; color: #E3B341">commit 7c3b04d</p><p style="margin: 0; color: #8B949E">Date: [2021 — 2023]</p><p style="margin: 6px 0 0 24px; color: #E6EDF3; font-weight: 700">[Job Title] @ [Company]</p><p style="margin: 0 0 0 24px; color: #B1BAC4">[What you shipped and the impact it had.]</p></div>
+<div><p style="margin: 0; color: #E3B341">commit 0e5d118 <span style="color: #8B949E">(initial commit)</span></p><p style="margin: 0; color: #8B949E">Date: [2017 — 2021]</p><p style="margin: 6px 0 0 24px; color: #E6EDF3; font-weight: 700">[Degree] @ [University]</p><p style="margin: 0 0 0 24px; color: #B1BAC4">[Focus area or highlight.]</p></div>
+</div>
+</section>
+
+<section id="skills" style="padding-bottom: 64px">
+<p style="margin: 0 0 24px; color: #8B949E">// ───── package.json ──────────────────</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 280px; font-size: 14px; line-height: 1.9"><span style="color: #79C0FF">"dependencies"</span>: {<br>&nbsp;&nbsp;<span style="color: #7EE787">"react"</span>: <span style="color: #A5D6FF">"^expert"</span>,<br>&nbsp;&nbsp;<span style="color: #7EE787">"next"</span>: <span style="color: #A5D6FF">"^expert"</span>,<br>&nbsp;&nbsp;<span style="color: #7EE787">"typescript"</span>: <span style="color: #A5D6FF">"^advanced"</span>,<br>&nbsp;&nbsp;<span style="color: #7EE787">"node"</span>: <span style="color: #A5D6FF">"^advanced"</span><br>}</div>
+<div style="flex: 1 1 280px; font-size: 14px; line-height: 1.9"><span style="color: #79C0FF">"devDependencies"</span>: {<br>&nbsp;&nbsp;<span style="color: #7EE787">"postgres"</span>: <span style="color: #A5D6FF">"^advanced"</span>,<br>&nbsp;&nbsp;<span style="color: #7EE787">"docker"</span>: <span style="color: #A5D6FF">"^intermediate"</span>,<br>&nbsp;&nbsp;<span style="color: #7EE787">"aws"</span>: <span style="color: #A5D6FF">"^intermediate"</span>,<br>&nbsp;&nbsp;<span style="color: #7EE787">"figma"</span>: <span style="color: #A5D6FF">"^intermediate"</span><br>}</div>
+</div>
+</section>
+
+<section id="contact" style="border: 1px solid #2A313C; border-radius: 12px; background: #07090D; padding: 28px; font-size: 15px">
+<p style="margin: 0; color: #8B949E">// ───── contact.sh</p>
+<p style="margin: 12px 0 0"><span style="color: #7EE787">➜</span> <span style="color: #79C0FF">~</span> ./contact.sh --hire</p>
+<p style="margin: 4px 0 0; color: #F0F6FC; font-size: clamp(24px, 3.2vw, 40px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.25">Let’s build something great together.</p>
+<p style="margin: 12px 0 0">email &nbsp;→ <a href="mailto:you@example.com">[you@example.com]</a><br>github → <a href="#">[github.com/username]</a><br>linkedin → <a href="#">[linkedin.com/in/username]</a></p>
+<p style="margin: 16px 0 0"><span style="color: #7EE787">➜</span> <span style="color: #79C0FF">~</span> <span class="cur" style="display: inline-block; width: 10px; height: 18px; background: #D7DEE8; vertical-align: middle"></span></p>
+</section>
+
+</main>
+</div>
+
+<!-- status bar -->
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 6px 16px; background: #7EE787; color: #07090D; font-size: 12px; font-weight: 700">
+<span>⎇ main ✓ &nbsp; ● Open to work</span>
+<span>Ln 42, Col 7 &nbsp; UTF-8 &nbsp; TypeScript React</span>
+</div>
+
+</div>
+<p style="max-width: 1280px; margin: 16px auto 0; text-align: center; color: #6E7681; font-size: 12px">© 2026 [Your Name] · compiled with ♥ and caffeine</p>
+</div>
+</body>
+</html>

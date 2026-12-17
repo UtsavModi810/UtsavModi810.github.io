@@ -1,5 +1,6 @@
 User-Agent: *
 Allow: /
 Disallow: /templates/
+Disallow: /preview/
 
 Sitemap: https://utsavmodi810.github.io/sitemap.xml
