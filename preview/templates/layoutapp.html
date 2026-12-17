@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layout 3 — App Window (one screen) — portfolio template</title>
+<!-- Portfolio template designed by Utsav Modi. Replace the placeholder content with your own. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9EAEE}
+a{color:#16181D}a:hover{color:#2563EB}
+</style>
+</head>
+<body>
+<div style="width: 100%; min-height: 100vh; box-sizing: border-box; background: #E9EAEE; color: #16181D; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.55; padding: 28px 20px; display: flex; align-items: center; justify-content: center">
+<div style="width: 100%; max-width: 1240px; min-height: 780px; display: flex; flex-wrap: wrap; border-radius: 24px; background: #FFFFFF; box-shadow: 0 30px 80px rgba(22,24,29,0.14); overflow: hidden">
+
+<!-- sidebar -->
+<aside style="flex: 1 1 260px; max-width: 100%; box-sizing: border-box; background: #F7F7F9; border-right: 1px solid #ECEDF1; padding: 22px 16px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; gap: 7px; padding: 0 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #FF5F57"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #28C840"></span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 0 6px">
+<div data-picture-slot="" style="width: 48px; height: 48px; border-radius: 14px; background: #E3E5EA; color: #6B7080; display: flex; align-items: center; justify-content: center; font-size: 9px">You</div>
+<div><p style="margin: 0; font-weight: 600">Your Name</p><p style="margin: 0; font-size: 13px; color: #6B7080">Full‑stack developer</p></div>
+</div>
+<nav aria-label="Sections" style="display: flex; flex-direction: column; gap: 2px">
+
+<button type="button" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; font: inherit; font-weight: 500; text-align: left; cursor: pointer; color: #16181D; background: #FFFFFF; box-shadow: 0 1px 3px rgba(22,24,29,0.10)"><span style="width: 18px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B90A0">1</span>About</button>
+
+<button type="button" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; font: inherit; font-weight: 500; text-align: left; cursor: pointer; color: #16181D; background: transparent; box-shadow: none"><span style="width: 18px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B90A0">2</span>Projects</button>
+
+<button type="button" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; font: inherit; font-weight: 500; text-align: left; cursor: pointer; color: #16181D; background: transparent; box-shadow: none"><span style="width: 18px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B90A0">3</span>Experience</button>
+
+<button type="button" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; font: inherit; font-weight: 500; text-align: left; cursor: pointer; color: #16181D; background: transparent; box-shadow: none"><span style="width: 18px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B90A0">4</span>Contact</button>
+
+</nav>
+<div style="margin-top: auto; padding: 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #ECEDF1">
+<p style="margin: 0; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #22C55E"></span>Open to work</p>
+<p style="margin: 2px 0 0; font-size: 13px; color: #6B7080">City · Remote friendly</p>
+</div>
+</aside>
+
+<!-- content -->
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px 44px; display: flex; flex-direction: column">
+
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B90A0">~/about</p>
+<h1 style="margin: 0; max-width: 720px; font-weight: 700; font-size: clamp(34px, 4vw, 56px); line-height: 1.04; letter-spacing: -0.04em">I build clean, fast web apps — from idea to production.</h1>
+<p style="margin: 0; max-width: 620px; font-size: 17px; color: #4B5060">I’m Your Name, a full‑stack developer in City with X+ years of experience in React, Next.js and Node.js. Use the sidebar to explore — this whole portfolio fits on one screen.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; max-width: 760px">
+<div style="padding: 18px; border-radius: 16px; background: #F7F7F9"><p style="margin: 0; font-weight: 700; font-size: 26px">X+</p><p style="margin: 0; font-size: 13px; color: #6B7080">years experience</p></div>
+<div style="padding: 18px; border-radius: 16px; background: #F7F7F9"><p style="margin: 0; font-weight: 700; font-size: 26px">XX</p><p style="margin: 0; font-size: 13px; color: #6B7080">projects shipped</p></div>
+<div style="padding: 18px; border-radius: 16px; background: #2563EB; color: #FFFFFF"><p style="margin: 0; font-weight: 700; font-size: 26px">Now</p><p style="margin: 0; font-size: 13px">Developer @ Company</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" style="min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: #16181D; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">See projects →</button><a href="#" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 12px; border: 1px solid #DCDEE5; text-decoration: none; font-weight: 600">Download CV</a></div>
+</section>
+
+
+
+
+
+
+
+
+<p style="margin: auto 0 0; padding-top: 24px; font-size: 12px; color: #8B90A0">© 2026 Your Name</p>
+</main>
+
+</div>
+</div>
+</body>
+</html>
