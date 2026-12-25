@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/0arpuggxc1o9h.css","style"]
+:HL["/_next/static/chunks/1mq5k9i9rfyvi.css","style"]
 :HL["/_next/static/media/outfit_latin_wght-s.p.3l9rzm26h_u0r.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"E3gswCyJ9wvxsZaE1GhPD","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"IIwylBG_5huqEyjO80iLF","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
