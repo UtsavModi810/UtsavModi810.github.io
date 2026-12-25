@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-field",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "https://utsavmodi810.github.io/r/field.json"
+  ],
+  "files": [
+    {
+      "path": "ui/text-field.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { forwardRef, useId, type InputHTMLAttributes, type ReactNode } from \"react\";\nimport { control, controlClass, Field, type ControlLook, type ControlSize, type FieldProps } from \"@/components/ui/field\";\nimport { cn } from \"@/lib/craftui-cn\";\n\nexport interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, \"size\">, FieldProps {\n  look?: ControlLook;\n  size?: ControlSize;\n  icon?: ReactNode;\n  /** Shown at the right, such as a unit or a button */\n  suffix?: ReactNode;\n}\nexport const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextField({ label, note, error, look = \"outline\", size = \"md\", icon, suffix, id, className, classNames = {}, ...rest }, ref) {\n  const own = useId(), key = id || own;\n  return (\n    <Field id={key} label={label} note={note} error={error} classNames={classNames}>\n      <div className=\"relative\">\n        {icon && <span aria-hidden data-slot=\"icon\" className={cn(\"pointer-events-none absolute inset-y-0 left-3 flex items-center text-ui-text-muted [&_svg]:size-4\", classNames.icon)}>{icon}</span>}\n        <input ref={ref} id={key} data-slot=\"control\" aria-invalid={error ? true : undefined} aria-describedby={error || note ? `${key}-note` : undefined}\n          className={cn(controlClass, control.look[look], control.size[size], icon && \"pl-9\", suffix && \"pr-12\", classNames.control, className)} {...rest} />\n        {suffix && <span className=\"absolute inset-y-0 right-3 flex items-center text-sm text-ui-text-muted\">{suffix}</span>}\n      </div>\n    </Field>\n  );\n});\n"
+    }
+  ]
+}

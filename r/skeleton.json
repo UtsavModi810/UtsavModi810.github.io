@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "https://utsavmodi810.github.io/r/craftui.json"
+  ],
+  "files": [
+    {
+      "path": "ui/skeleton.tsx",
+      "type": "registry:ui",
+      "content": "import { type HTMLAttributes } from \"react\";\nimport { cn } from \"@/lib/craftui-cn\";\n\nexport interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {\n  /** \"block\" is one plain shape you size with className */\n  look?: \"block\" | \"text\" | \"list\" | \"card\";\n  lines?: number;\n  shimmer?: boolean;\n}\nexport function Skeleton({ look = \"block\", lines = 3, shimmer = true, className, ...rest }: SkeletonProps) {\n  const b = cn(\"rounded-[min(var(--ui-radius),8px)] bg-ui-text/12\", shimmer && \"motion-safe:animate-pulse\"), n = Array.from({ length: lines }, (_, i) => i), end = (i: number) => (i === lines - 1 && lines > 1 ? \"w-3/5\" : \"w-full\");\n  if (look === \"block\") return <div data-slot=\"skeleton\" aria-hidden className={cn(\"h-4 w-full\", b, className)} {...rest} />;\n  return (\n    <div data-slot=\"skeleton\" role=\"status\" aria-label=\"Loading\" className={cn(\"grid w-full gap-3\", className)} {...rest}>\n      {look === \"card\" && <div className={cn(b, \"aspect-video rounded-(--ui-radius)\")} />}\n      {n.map((i) => look === \"list\" ? <div key={i} className=\"flex items-center gap-3\"><div className={cn(b, \"size-10 rounded-full\")} /><div className=\"grid flex-1 gap-2\"><div className={cn(b, \"h-3.5 w-2/5\")} /><div className={cn(b, \"h-3 w-4/5\")} /></div></div> : <div key={i} className={cn(b, \"h-3.5\", end(i))} />)}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

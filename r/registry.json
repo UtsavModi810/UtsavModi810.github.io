@@ -1,0 +1,325 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "craftui",
+  "homepage": "https://utsavmodi810.github.io/templates/component-customizer.html",
+  "items": [
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Every kind of carousel in one component. Pass `slides`, or put your own elements inside."
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "DataTable",
+      "description": "A virtualized table with a sticky header, pinned columns, sorting, search, resizing, selection and editing."
+    },
+    {
+      "name": "multi-select",
+      "type": "registry:ui",
+      "title": "MultiSelect",
+      "description": "Search and pick several options, shown as chips."
+    },
+    {
+      "name": "date-range-picker",
+      "type": "registry:ui",
+      "title": "DateRangePicker",
+      "description": "Pick a start and end date, inline or in a popover."
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "TreeView",
+      "description": "Nested items with checkboxes and search."
+    },
+    {
+      "name": "kanban-board",
+      "type": "registry:ui",
+      "title": "KanbanBoard",
+      "description": "Drag cards between columns with a mouse, finger or keyboard."
+    },
+    {
+      "name": "gantt-chart",
+      "type": "registry:ui",
+      "title": "GanttChart",
+      "description": "A timeline you can drag and resize."
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:ui",
+      "title": "CommandPalette",
+      "description": "Search and run commands. Ctrl+K or Cmd+K opens it."
+    },
+    {
+      "name": "range-filter",
+      "type": "registry:ui",
+      "title": "RangeFilter",
+      "description": "Two handles over a histogram."
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "FileUpload",
+      "description": "Drop area with progress, limits, previews and retry."
+    },
+    {
+      "name": "split-panes",
+      "type": "registry:ui",
+      "title": "SplitPanes",
+      "description": "Panes people can resize. Put one element inside for each pane."
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "ColorPicker",
+      "description": "Colour area, opacity, swatches and a contrast check."
+    },
+    {
+      "name": "mention-box",
+      "type": "registry:ui",
+      "title": "MentionBox",
+      "description": "A text box with suggestions for @people, #projects or anything else."
+    },
+    {
+      "name": "week-scheduler",
+      "type": "registry:ui",
+      "title": "WeekScheduler",
+      "description": "A week calendar. Drag to add, move and resize events."
+    },
+    {
+      "name": "filter-builder",
+      "type": "registry:ui",
+      "title": "FilterBuilder",
+      "description": "Build nested All / Any rules. You get the rules and a ready test function."
+    },
+    {
+      "name": "activity-map",
+      "type": "registry:ui",
+      "title": "ActivityMap",
+      "description": "A year of activity as a heatmap."
+    },
+    {
+      "name": "sortable-list",
+      "type": "registry:ui",
+      "title": "SortableList",
+      "description": "Reorder items by dragging, with buttons or from the keyboard."
+    },
+    {
+      "name": "signature-pad",
+      "type": "registry:ui",
+      "title": "SignaturePad",
+      "description": "Draw or type a signature. You get a sharp SVG."
+    },
+    {
+      "name": "guided-tour",
+      "type": "registry:ui",
+      "title": "GuidedTour",
+      "description": "Walk people through a page. Wrap the area and point the steps at elements in it."
+    },
+    {
+      "name": "wheel-picker",
+      "type": "registry:ui",
+      "title": "WheelPicker",
+      "description": "Spinning wheels for time, dates or any list."
+    },
+    {
+      "name": "image-cropper",
+      "type": "registry:ui",
+      "title": "ImageCropper",
+      "description": "Crop, zoom and rotate a picture."
+    },
+    {
+      "name": "org-chart",
+      "type": "registry:ui",
+      "title": "OrgChart",
+      "description": "A team tree you can pan, zoom, fold and search."
+    },
+    {
+      "name": "transfer-list",
+      "type": "registry:ui",
+      "title": "TransferList",
+      "description": "Move items between two lists."
+    },
+    {
+      "name": "dial",
+      "type": "registry:ui",
+      "title": "Dial",
+      "description": "A knob you turn."
+    },
+    {
+      "name": "text-compare",
+      "type": "registry:ui",
+      "title": "TextCompare",
+      "description": "Two versions of a text, with the changed words marked."
+    },
+    {
+      "name": "marquee",
+      "type": "registry:ui",
+      "title": "Marquee",
+      "description": "An endless row of quotes, words or logos."
+    },
+    {
+      "name": "stories",
+      "type": "registry:ui",
+      "title": "Stories",
+      "description": "Tap-through stories with timers."
+    },
+    {
+      "name": "compare-slider",
+      "type": "registry:ui",
+      "title": "CompareSlider",
+      "description": "Before and after pictures with a handle."
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "breadcrumbs",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "text-area",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "text-field",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "",
+      "description": ""
+    }
+  ]
+}

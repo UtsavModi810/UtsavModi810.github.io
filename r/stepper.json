@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stepper",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "https://utsavmodi810.github.io/r/craftui.json"
+  ],
+  "files": [
+    {
+      "path": "ui/stepper.tsx",
+      "type": "registry:ui",
+      "content": "import { type HTMLAttributes, type ReactNode } from \"react\";\nimport { cn } from \"@/lib/craftui-cn\";\n\nexport interface StepperProps extends HTMLAttributes<HTMLOListElement> {\n  steps: { label: ReactNode; note?: ReactNode }[];\n  /** Current step, from 1 */\n  current: number;\n  direction?: \"horizontal\" | \"vertical\";\n  look?: \"circles\" | \"bars\";\n  classNames?: { step?: string; marker?: string; label?: string; line?: string };\n}\nexport function Stepper({ steps, current, direction = \"horizontal\", look = \"circles\", className, classNames = {}, ...rest }: StepperProps) {\n  const up = direction === \"vertical\";\n  return (\n    <ol data-slot=\"stepper\" className={cn(\"m-0 flex w-full list-none gap-2 p-0 text-sm text-ui-text\", up && \"flex-col gap-0\", className)} {...rest}>\n      {steps.map((s, i) => {\n        const done = i + 1 < current, on = i + 1 === current, last = i === steps.length - 1;\n        return (\n          <li key={i} data-slot=\"step\" aria-current={on ? \"step\" : undefined} className={cn(\"relative flex min-w-0 flex-1\", look === \"bars\" ? \"flex-col gap-2\" : up ? \"gap-3 pb-6\" : \"flex-col items-center gap-2 text-center\", look === \"bars\" && up && \"flex-row pb-4\", classNames.step)}>\n            {look === \"bars\" ? <span data-slot=\"line\" className={cn(\"rounded-full bg-ui-border\", up ? \"w-1 self-stretch\" : \"h-1 w-full\", (done || on) && \"bg-ui-accent-text\", classNames.line)} /> : <>\n              {!last && <span aria-hidden data-slot=\"line\" className={cn(\"absolute bg-ui-border\", up ? \"top-9 bottom-1 left-4 w-0.5 -translate-x-1/2\" : \"top-4 left-[calc(50%+22px)] h-0.5 w-[calc(100%-36px)]\", done && \"bg-ui-accent-text\", classNames.line)} />}\n              <span data-slot=\"marker\" className={cn(\"grid size-8 shrink-0 place-items-center rounded-full border-2 border-ui-border bg-ui-surface text-[13px] font-bold\", on && \"border-ui-accent-text\", done && \"border-ui-accent bg-ui-accent text-ui-on-accent\", classNames.marker)}>{done ? <svg aria-label=\"Done\" viewBox=\"0 0 24 24\" className=\"size-4 fill-none stroke-current stroke-[3]\"><path d=\"M20 6 9 17l-5-5\" /></svg> : i + 1}</span></>}\n            <span className=\"min-w-0\"><span data-slot=\"label\" className={cn(\"block font-semibold\", !done && !on && \"text-ui-text-muted\", classNames.label)}>{s.label}</span>{s.note && <span className=\"block text-[13px] text-ui-text-muted\">{s.note}</span>}</span>\n          </li>\n        );\n      })}\n    </ol>\n  );\n}\n"
+    }
+  ]
+}

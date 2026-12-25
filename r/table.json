@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "https://utsavmodi810.github.io/r/craftui.json"
+  ],
+  "files": [
+    {
+      "path": "ui/table.tsx",
+      "type": "registry:ui",
+      "content": "import { type TableHTMLAttributes } from \"react\";\nimport { cn } from \"@/lib/craftui-cn\";\n\nexport interface TableProps extends TableHTMLAttributes<HTMLTableElement> {\n  rowSize?: \"sm\" | \"md\" | \"lg\";\n  lines?: \"rows\" | \"grid\" | \"none\";\n  striped?: boolean;\n  /** Tinted header */\n  filledHeader?: boolean;\n  /** Border around the table */\n  bordered?: boolean;\n  classNames?: { wrapper?: string };\n}\n/** Styles plain thead, tbody, tr, th and td. For many rows use DataTable. */\nexport function Table({ rowSize = \"md\", lines = \"rows\", striped, filledHeader = true, bordered = true, className, classNames = {}, ...rest }: TableProps) {\n  return (\n    <div data-slot=\"table-wrapper\" className={cn(\"w-full overflow-x-auto bg-ui-surface text-ui-text\", bordered && \"rounded-(--ui-radius) border border-ui-border\", classNames.wrapper)}>\n      <table data-slot=\"table\" className={cn(\"w-full border-collapse text-left text-sm [&_:is(td,th)]:px-4 [&_th]:font-semibold [&_th]:whitespace-nowrap\", { sm: \"[&_:is(td,th)]:h-9\", md: \"[&_:is(td,th)]:h-12\", lg: \"[&_:is(td,th)]:h-15\" }[rowSize],\n        lines !== \"none\" && \"[&_tbody_tr]:border-t [&_tbody_tr]:border-ui-border\", lines === \"grid\" && \"[&_:is(td,th)+:is(td,th)]:border-l [&_:is(td,th)]:border-ui-border\", striped && \"[&_tbody_tr:nth-child(even)]:bg-ui-text/4\", filledHeader && \"[&_thead]:bg-ui-surface-raised\", className)} {...rest} />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "https://utsavmodi810.github.io/r/field.json"
+  ],
+  "files": [
+    {
+      "path": "ui/select.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { forwardRef, useId, type ReactNode, type SelectHTMLAttributes } from \"react\";\nimport { control, controlClass, Field, type ControlLook, type ControlSize, type FieldProps } from \"@/components/ui/field\";\nimport { cn } from \"@/lib/craftui-cn\";\n\nexport interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, \"size\">, FieldProps {\n  look?: ControlLook;\n  size?: ControlSize;\n  /** Or pass <option> elements as children */\n  options?: (string | { value: string; label: ReactNode; disabled?: boolean })[];\n  placeholder?: string;\n}\nexport const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select({ label, note, error, look = \"outline\", size = \"md\", options = [], placeholder, id, className, classNames = {}, children, defaultValue, value, ...rest }, ref) {\n  const own = useId(), key = id || own;\n  return (\n    <Field id={key} label={label} note={note} error={error} classNames={classNames}>\n      <div className=\"relative\">\n        <select ref={ref} id={key} data-slot=\"control\" value={value} defaultValue={value === undefined ? (defaultValue ?? (placeholder ? \"\" : undefined)) : undefined} aria-invalid={error ? true : undefined} aria-describedby={error || note ? `${key}-note` : undefined}\n          className={cn(controlClass, \"cursor-pointer appearance-none pr-9 [&_option]:bg-ui-surface\", control.look[look], control.size[size], classNames.control, className)} {...rest}>\n          {placeholder && <option value=\"\" disabled>{placeholder}</option>}\n          {options.map((o) => (typeof o === \"string\" ? <option key={o} value={o}>{o}</option> : <option key={o.value} value={o.value} disabled={o.disabled}>{o.label}</option>))}\n          {children}\n        </select>\n        <svg aria-hidden viewBox=\"0 0 24 24\" className={cn(\"pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 fill-none stroke-ui-text-muted stroke-2\", classNames.icon)}><path d=\"m6 9 6 6 6-6\" /></svg>\n      </div>\n    </Field>\n  );\n});\n"
+    }
+  ]
+}

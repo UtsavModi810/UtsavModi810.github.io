@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "https://utsavmodi810.github.io/r/craftui.json"
+  ],
+  "files": [
+    {
+      "path": "ui/badge.tsx",
+      "type": "registry:ui",
+      "content": "import { type HTMLAttributes } from \"react\";\nimport { cn } from \"@/lib/craftui-cn\";\n\nexport type Tone = \"accent\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\";\n/** Sets --tone, which tinted parts use */\nexport const toneClass: Record<Tone, string> = { accent: \"[--tone:var(--ui-accent-text)]\", success: \"[--tone:var(--ui-success)]\", warning: \"[--tone:var(--ui-warning)]\", danger: \"[--tone:var(--ui-danger)]\", info: \"[--tone:var(--ui-info)]\", neutral: \"[--tone:var(--ui-text)]\" };\nexport const toneLook = { soft: \"border-transparent bg-(--tone)/15 text-(color:--tone)\", solid: \"border-transparent bg-(--tone) text-ui-background\", outline: \"border-(--tone)/60 bg-transparent text-(color:--tone)\" };\nexport interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {\n  tone?: Tone;\n  look?: keyof typeof toneLook;\n  size?: \"sm\" | \"md\" | \"lg\";\n  shape?: \"pill\" | \"theme\";\n  dot?: boolean;\n  /** Shows a remove button */\n  onRemove?: () => void;\n}\nexport function Badge({ tone = \"neutral\", look = \"soft\", size = \"md\", shape = \"pill\", dot, onRemove, className, children, ...rest }: BadgeProps) {\n  return (\n    <span data-slot=\"badge\" className={cn(\"inline-flex w-fit items-center gap-1.5 border font-semibold whitespace-nowrap\", toneClass[tone], toneLook[look], { sm: \"h-5 px-2 text-[11px]\", md: \"h-6 px-2.5 text-xs\", lg: \"h-8 px-3.5 text-sm\" }[size], shape === \"pill\" ? \"rounded-full\" : \"rounded-[min(var(--ui-radius),8px)]\", className)} {...rest}>\n      {dot && <span aria-hidden className=\"size-1.5 rounded-full bg-current\" />}\n      {children}\n      {onRemove && <button type=\"button\" aria-label=\"Remove\" onClick={onRemove} className=\"-mr-1 grid size-4 cursor-pointer place-items-center rounded-full border-0 bg-transparent text-current hover:bg-current/20 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ui-accent-text\"><svg aria-hidden viewBox=\"0 0 24 24\" className=\"size-3 stroke-current stroke-[3]\"><path d=\"M18 6 6 18M6 6l12 12\" /></svg></button>}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

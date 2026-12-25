@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "https://utsavmodi810.github.io/r/craftui.json"
+  ],
+  "files": [
+    {
+      "path": "ui/card.tsx",
+      "type": "registry:ui",
+      "content": "import { type HTMLAttributes, type ReactNode } from \"react\";\nimport { cn } from \"@/lib/craftui-cn\";\n\nexport interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, \"title\"> {\n  title?: ReactNode;\n  description?: ReactNode;\n  /** Picture address, or your own element */\n  media?: string | ReactNode;\n  mediaAlt?: string;\n  badge?: ReactNode;\n  footer?: ReactNode;\n  direction?: \"vertical\" | \"horizontal\";\n  surface?: \"bordered\" | \"raised\" | \"filled\";\n  classNames?: { media?: string; body?: string; title?: string; description?: string; footer?: string };\n}\nexport function Card({ title, description, media, mediaAlt = \"\", badge, footer, direction = \"vertical\", surface = \"bordered\", className, classNames = {}, children, ...rest }: CardProps) {\n  return (\n    <div data-slot=\"card\" className={cn(\"flex w-full flex-col overflow-hidden rounded-[calc(var(--ui-radius)*1.3)] bg-ui-surface text-sm text-ui-text\", direction === \"horizontal\" && \"sm:flex-row\", { bordered: \"border border-ui-border\", raised: \"shadow-xl\", filled: \"bg-ui-surface-raised\" }[surface], className)} {...rest}>\n      {media && <div data-slot=\"media\" className={cn(\"aspect-video shrink-0 overflow-hidden\", direction === \"horizontal\" && \"sm:aspect-auto sm:w-2/5\", classNames.media)}>{typeof media === \"string\" ? <img src={media} alt={mediaAlt} className=\"size-full object-cover\" /> : media}</div>}\n      <div data-slot=\"body\" className={cn(\"flex flex-1 flex-col gap-2 p-5\", classNames.body)}>\n        {badge}\n        {title && <h3 data-slot=\"title\" className={cn(\"m-0 text-lg leading-snug font-semibold\", classNames.title)}>{title}</h3>}\n        {description && <p data-slot=\"description\" className={cn(\"m-0 leading-relaxed text-ui-text-muted\", classNames.description)}>{description}</p>}\n        {children}\n        {footer && <div data-slot=\"footer\" className={cn(\"mt-auto flex flex-wrap gap-2 pt-3\", classNames.footer)}>{footer}</div>}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

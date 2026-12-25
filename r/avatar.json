@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "https://utsavmodi810.github.io/r/craftui.json"
+  ],
+  "files": [
+    {
+      "path": "ui/avatar.tsx",
+      "type": "registry:ui",
+      "content": "import { Children, type HTMLAttributes, type ReactNode } from \"react\";\nimport { cn } from \"@/lib/craftui-cn\";\n\nexport interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {\n  /** Used for the initials and the description */\n  name: string;\n  src?: string;\n  /** Size in px */\n  size?: number;\n  shape?: \"circle\" | \"theme\";\n  status?: \"online\" | \"away\" | \"offline\";\n  /** Shown instead of the initials */\n  icon?: ReactNode;\n}\nexport function Avatar({ name, src, size = 40, shape = \"circle\", status, icon, className, style, ...rest }: AvatarProps) {\n  const round = shape === \"circle\" ? \"rounded-full\" : \"rounded-(--ui-radius)\";\n  return (\n    <span data-slot=\"avatar\" role=\"img\" aria-label={status ? `${name}, ${status}` : name} style={{ width: size, height: size, fontSize: size * 0.36, ...style }} className={cn(\"relative inline-grid shrink-0 place-items-center bg-[color-mix(in_oklab,var(--ui-accent)_22%,var(--ui-surface))] font-bold text-ui-text\", round, className)} {...rest}>\n      {src ? <img src={src} alt=\"\" className=\"size-full rounded-[inherit] object-cover\" /> : icon || <span aria-hidden>{name.split(/\\s+/).map((w) => w[0]).join(\"\").slice(0, 2).toUpperCase()}</span>}\n      {status && <span data-slot=\"status\" className={cn(\"absolute right-0 bottom-0 size-[28%] rounded-full border-2 border-ui-background\", { online: \"bg-ui-success\", away: \"bg-ui-warning\", offline: \"bg-ui-text-muted\" }[status])} />}\n    </span>\n  );\n}\nexport interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement> { /** Most shown before +n */ max?: number }\nexport function AvatarGroup({ max = 5, className, children, ...rest }: AvatarGroupProps) {\n  const all = Children.toArray(children), more = all.length - max;\n  return <div data-slot=\"avatar-group\" className={cn(\"flex items-center -space-x-3 *:ring-2 *:ring-ui-background\", className)} {...rest}>{all.slice(0, max)}{more > 0 && <span className=\"z-10 grid h-8 place-items-center rounded-full bg-ui-surface-raised px-3 text-xs font-bold text-ui-text\">+{more}</span>}</div>;\n}\n"
+    }
+  ]
+}

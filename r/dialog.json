@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "https://utsavmodi810.github.io/r/craftui.json"
+  ],
+  "files": [
+    {
+      "path": "ui/dialog.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useRef, type DialogHTMLAttributes, type ReactNode } from \"react\";\nimport { cn } from \"@/lib/craftui-cn\";\n\nexport interface DialogProps extends Omit<DialogHTMLAttributes<HTMLDialogElement>, \"title\" | \"open\"> {\n  open: boolean;\n  onOpenChange: (open: boolean) => void;\n  title: ReactNode;\n  description?: ReactNode;\n  icon?: ReactNode;\n  footer?: ReactNode;\n  size?: \"sm\" | \"md\" | \"lg\";\n  align?: \"left\" | \"center\";\n  /** Buttons one above the other */\n  stacked?: boolean;\n  /** Close when the backdrop is clicked */\n  closeOutside?: boolean;\n  classNames?: { icon?: string; title?: string; description?: string; body?: string; footer?: string };\n}\nexport function Dialog({ open, onOpenChange, title, description, icon, footer, size = \"md\", align = \"left\", stacked, closeOutside = true, className, classNames = {}, children, ...rest }: DialogProps) {\n  const ref = useRef<HTMLDialogElement>(null), id = useId();\n  useEffect(() => { const d = ref.current; if (!d) return; if (open && !d.open) d.showModal(); if (!open && d.open) d.close(); }, [open]);\n  return (\n    <dialog ref={ref} data-slot=\"dialog\" aria-labelledby={`${id}-title`} aria-describedby={description ? `${id}-text` : undefined} onClose={() => open && onOpenChange(false)} onMouseDown={(e) => { if (closeOutside && e.target === ref.current) onOpenChange(false); }}\n      className={cn(\"m-auto max-h-[calc(100dvh-32px)] w-[calc(100vw-32px)] overflow-auto rounded-[calc(var(--ui-radius)*1.3)] border border-ui-border bg-ui-surface p-0 text-sm text-ui-text shadow-2xl backdrop:bg-black/55 open:animate-none\", { sm: \"max-w-sm\", md: \"max-w-md\", lg: \"max-w-2xl\" }[size], className)} {...rest}>\n      <div className={cn(\"grid gap-2 p-6\", align === \"center\" && \"justify-items-center text-center\")}>\n        {icon && <div data-slot=\"icon\" className={cn(\"mb-2 grid size-11 place-items-center rounded-full bg-ui-surface-raised\", classNames.icon)}>{icon}</div>}\n        <h2 id={`${id}-title`} data-slot=\"title\" className={cn(\"m-0 text-lg font-semibold\", classNames.title)}>{title}</h2>\n        {description && <p id={`${id}-text`} data-slot=\"description\" className={cn(\"m-0 leading-relaxed text-ui-text-muted\", classNames.description)}>{description}</p>}\n        {children && <div data-slot=\"body\" className={cn(\"w-full pt-2\", classNames.body)}>{children}</div>}\n        {footer && <div data-slot=\"footer\" className={cn(\"flex w-full gap-2 pt-4\", stacked ? \"flex-col\" : align === \"center\" ? \"justify-center\" : \"justify-end\", classNames.footer)}>{footer}</div>}\n      </div>\n    </dialog>\n  );\n}\n"
+    }
+  ]
+}

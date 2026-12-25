@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "compare-slider",
+  "type": "registry:ui",
+  "title": "CompareSlider",
+  "description": "Before and after pictures with a handle.",
+  "registryDependencies": [
+    "https://utsavmodi810.github.io/r/craftui.json"
+  ],
+  "files": [
+    {
+      "path": "ui/compare-slider.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n/* Before and after pictures with a handle. */\nimport type { ReactElement, ReactNode, RefAttributes } from \"react\";\nimport { component, type Common } from \"@/lib/craftui\";\nimport { compareSlider, meta } from \"@/components/ui/compare-slider-engine\";\nimport \"./compare-slider.css\";\n\nexport interface CompareImage { label: string; image: string }\nexport type CompareSliderPart = \"end\" | \"line\" | \"tag\" | \"top\";\nexport interface CompareSliderOptions {\n  /** Left or top picture */\n  before: CompareImage;\n  /** Right or bottom picture */\n  after: CompareImage;\n  /** Starting position in percent. Default: 50 */\n  start?: number;\n  /** Which way the handle moves. Default: \"horizontal\" */\n  direction?: \"horizontal\" | \"vertical\";\n  /** Show labels. Default: true */\n  labels?: boolean;\n  /** Follow the mouse. Default: false */\n  hover?: boolean;\n  /** Height in px. Default: 380 */\n  height?: number;\n  /** The handle moved */\n  onChange?: (percent: number) => void;\n}\nexport interface CompareSliderProps extends CompareSliderOptions, Omit<Common<CompareSliderPart>, keyof CompareSliderOptions> {}\n\nexport const CompareSlider = component<CompareSliderProps>(meta, compareSlider) ;\n"
+    },
+    {
+      "path": "ui/compare-slider-engine.js",
+      "type": "registry:ui",
+      "content": "import { scope } from \"@/lib/craftui\";\n\nexport const meta = {\n  \"name\": \"CompareSlider\",\n  \"names\": [\n    \"before\",\n    \"after\",\n    \"start\",\n    \"direction\",\n    \"labels\",\n    \"hover\",\n    \"height\"\n  ],\n  \"events\": [\n    \"onChange\"\n  ],\n  \"defaults\": {\n    \"start\": 50,\n    \"direction\": \"horizontal\",\n    \"labels\": true,\n    \"hover\": false,\n    \"height\": 380\n  }\n};\n\nexport function compareSlider(root, o) {\n  const { el, icon } = scope(o, \"ba\");\n  const up = o.direction === \"vertical\";\n  const range = el(\"input\", { type: \"range\", min: 0, max: 100, step: 0.5, value: o.start, \"aria-label\": `Show more of ${o.before.label} or ${o.after.label}`, oninput: () => set(range.value) });\n  const box = el(\"div\", { class: `ba${up ? \" ba-up\" : \"\"}`, style: `height:${o.height}px` }, el(\"img\", { src: o.after.image, alt: o.after.label, draggable: \"false\" }), el(\"img\", { class: \"ba-top\", src: o.before.image, alt: o.before.label, draggable: \"false\" }), o.labels && [el(\"span\", { class: \"ba-tag\" }, o.before.label), el(\"span\", { class: \"ba-tag ba-end\" }, o.after.label)], range, el(\"div\", { class: \"ba-line\", \"aria-hidden\": \"true\" }, el(\"i\", {}, icon(up ? \"m8 9 4-4 4 4M8 15l4 4 4-4\" : \"m9 8-4 4 4 4M15 8l4 4-4 4\", 18))));\n  root.append(box);\n  function set(v) { range.value = v; range.setAttribute(\"aria-valuetext\", `${Math.round(v)}% ${o.before.label}`); box.style.setProperty(\"--at\", `${v}%`); if (o.onChange) o.onChange(Number(v)); }\n  const place = (e) => { const r = box.getBoundingClientRect(); set(Math.max(0, Math.min(100, (up ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width) * 100))); };\n  box.addEventListener(\"pointerdown\", (e) => { if (e.button) return; e.preventDefault(); range.focus({ focusVisible: false }); box.setPointerCapture(e.pointerId); place(e); box.onpointermove = place; box.onpointerup = box.onpointercancel = () => { box.onpointermove = null; }; });\n  if (o.hover) box.addEventListener(\"pointermove\", (e) => { if (e.pointerType === \"mouse\") place(e); });\n  set(o.start);\n  return () => box.remove();\n}\n"
+    },
+    {
+      "path": "ui/compare-slider-engine.d.ts",
+      "type": "registry:ui",
+      "content": "export declare const meta: object;\nexport declare const compareSlider: any;\n"
+    },
+    {
+      "path": "ui/compare-slider.css",
+      "type": "registry:ui",
+      "content": "@layer theme, base, components, utilities;\n@layer components {\n.ba { min-width: 0 }\n.ba { --at: 50%; position: relative; width: 100%; overflow: hidden; border-radius: calc(var(--ui-radius) * 1.3); font-family: var(--ui-font); font-size: 13px; user-select: none; touch-action: pan-y; cursor: ew-resize }\n.ba-up { touch-action: pan-x; cursor: ns-resize }\n.ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none }\n.ba .ba-top { clip-path: inset(0 calc(100% - var(--at)) 0 0) }\n.ba-up .ba-top { clip-path: inset(0 0 calc(100% - var(--at)) 0) }\n.ba input { position: absolute; opacity: 0; pointer-events: none }\n.ba-line { position: absolute; top: 0; bottom: 0; left: var(--at); width: 3px; margin-left: -1.5px; background: #fff; pointer-events: none }\n.ba-up .ba-line { inset: var(--at) 0 auto; width: auto; height: 3px; margin: -1.5px 0 0 }\n.ba-line i { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px; display: grid; place-items: center; border-radius: min(var(--ui-radius), 50%); background: #fff; color: #111; box-shadow: 0 4px 14px rgba(0,0,0,.35) }\n.ba input:focus-visible + .ba-line i { outline: 3px solid var(--ui-accent-text); outline-offset: 2px }\n.ba-tag { position: absolute; top: 12px; left: 12px; padding: 5px 12px; border-radius: min(var(--ui-radius), 99px); background: rgba(0,0,0,.6); color: #fff; font-weight: 600; pointer-events: none }\n.ba-end { left: auto; right: 12px }\n.ba-up .ba-end { top: auto; bottom: 12px; right: auto; left: 12px }\n}\n"
+    }
+  ]
+}

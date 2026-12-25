@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-area",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "https://utsavmodi810.github.io/r/field.json"
+  ],
+  "files": [
+    {
+      "path": "ui/text-area.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { forwardRef, useId, useState, type TextareaHTMLAttributes } from \"react\";\nimport { control, controlClass, Field, type ControlLook, type FieldProps } from \"@/components/ui/field\";\nimport { cn } from \"@/lib/craftui-cn\";\n\nexport interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement>, FieldProps {\n  look?: ControlLook;\n  /** Show the number of characters */\n  showCount?: boolean;\n}\nexport const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea({ label, note, error, look = \"outline\", showCount, id, rows = 4, value, defaultValue, onChange, maxLength, className, classNames = {}, ...rest }, ref) {\n  const own = useId(), key = id || own, [size, setSize] = useState(String(defaultValue ?? \"\").length), length = value == null ? size : String(value).length;\n  return (\n    <Field id={key} label={label} note={note} error={error} classNames={classNames} end={showCount && <span className=\"tabular-nums text-ui-text-muted\">{length}{maxLength ? ` / ${maxLength}` : \"\"}</span>}>\n      <textarea ref={ref} id={key} rows={rows} value={value} defaultValue={defaultValue} maxLength={maxLength} data-slot=\"control\" aria-invalid={error ? true : undefined} aria-describedby={error || note ? `${key}-note` : undefined}\n        onChange={(e) => { setSize(e.target.value.length); onChange?.(e); }} className={cn(controlClass, \"resize-y py-2.5 text-sm leading-relaxed\", control.look[look], classNames.control, className)} {...rest} />\n    </Field>\n  );\n});\n"
+    }
+  ]
+}

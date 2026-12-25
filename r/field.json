@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "https://utsavmodi810.github.io/r/craftui.json"
+  ],
+  "files": [
+    {
+      "path": "ui/field.tsx",
+      "type": "registry:ui",
+      "content": "import { type ReactNode } from \"react\";\nimport { cn } from \"@/lib/craftui-cn\";\n\nexport const control = {\n  look: { outline: \"border-ui-border bg-ui-surface\", filled: \"border-transparent bg-ui-surface-raised\", underline: \"rounded-none border-x-0 border-t-0 border-ui-border bg-transparent px-0\" },\n  size: { sm: \"h-9 text-[13px]\", md: \"h-(--ui-control-height) text-sm\", lg: \"h-12 text-base\" },\n};\nexport type ControlLook = keyof typeof control.look;\nexport type ControlSize = keyof typeof control.size;\n/** Shared look of text fields, text areas and selects */\nexport const controlClass = \"w-full min-w-0 rounded-(--ui-radius) border px-3 text-ui-text transition-colors placeholder:text-ui-text-muted disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-ui-danger outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ui-accent-text\";\n\nexport interface FieldParts { root?: string; label?: string; control?: string; note?: string; icon?: string }\nexport interface FieldProps {\n  label?: ReactNode;\n  /** Helper text */\n  note?: ReactNode;\n  /** Error text. It replaces the note and marks the field as invalid */\n  error?: ReactNode;\n  classNames?: FieldParts;\n}\n/** Label, helper text and error around any control */\nexport function Field({ id, label, note, error, end, classNames = {}, children }: FieldProps & { id: string; end?: ReactNode; children: ReactNode }) {\n  return (\n    <div data-slot=\"field\" className={cn(\"grid w-full content-start gap-1.5 text-sm text-ui-text\", classNames.root)}>\n      {label && <label htmlFor={id} data-slot=\"label\" className={cn(\"font-semibold\", classNames.label)}>{label}</label>}\n      {children}\n      {(error || note || end) && (\n        <div className=\"flex justify-between gap-3 text-[13px]\">\n          <span id={`${id}-note`} data-slot=\"note\" role={error ? \"alert\" : undefined} className={cn(error ? \"text-ui-danger\" : \"text-ui-text-muted\", classNames.note)}>{error || note}</span>\n          {end}\n        </div>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

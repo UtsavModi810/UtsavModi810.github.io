@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "https://utsavmodi810.github.io/r/badge.json"
+  ],
+  "files": [
+    {
+      "path": "ui/alert.tsx",
+      "type": "registry:ui",
+      "content": "import { type HTMLAttributes, type ReactNode } from \"react\";\nimport { toneClass, toneLook, type Tone } from \"@/components/ui/badge\";\nimport { cn } from \"@/lib/craftui-cn\";\n\nexport interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, \"title\"> {\n  title?: ReactNode;\n  tone?: Tone;\n  look?: keyof typeof toneLook;\n  /** false hides it */\n  icon?: ReactNode | false;\n  /** A link or button at the end */\n  action?: ReactNode;\n  /** Shows a dismiss button */\n  onDismiss?: () => void;\n  classNames?: { icon?: string; title?: string; body?: string };\n}\nconst marks: Record<Tone, string> = { accent: \"M12 11v6M12 7.500h.01\", info: \"M12 11v6M12 7.500h.01\", neutral: \"M12 11v6M12 7.500h.01\", success: \"m8 12.500 2.800 2.800L16 9.500\", warning: \"M12 7v6M12 16.500h.01\", danger: \"m9 9 6 6M15 9l-6 6\" };\nexport function Alert({ title, tone = \"info\", look = \"soft\", icon, action, onDismiss, className, classNames = {}, children, ...rest }: AlertProps) {\n  return (\n    <div role={tone === \"danger\" || tone === \"warning\" ? \"alert\" : \"status\"} data-slot=\"alert\" className={cn(\"flex w-full items-start gap-3 rounded-(--ui-radius) border p-4 text-sm\", toneClass[tone], toneLook[look], look !== \"solid\" && \"text-ui-text\", className)} {...rest}>\n      {icon !== false && <span aria-hidden data-slot=\"icon\" className={cn(\"shrink-0\", look !== \"solid\" && \"text-(color:--tone)\", classNames.icon)}>{icon || <svg viewBox=\"0 0 24 24\" className=\"size-5 fill-none stroke-current stroke-2\"><circle cx=\"12\" cy=\"12\" r=\"9\" /><path d={marks[tone]} /></svg>}</span>}\n      <div className=\"min-w-0 flex-1\">{title && <div data-slot=\"title\" className={cn(\"font-semibold\", classNames.title)}>{title}</div>}{children && <div data-slot=\"body\" className={cn(\"mt-0.5 leading-relaxed\", look !== \"solid\" && \"text-ui-text-muted\", classNames.body)}>{children}</div>}</div>\n      {action && <div className=\"shrink-0 font-semibold\">{action}</div>}\n      {onDismiss && <button type=\"button\" aria-label=\"Dismiss\" onClick={onDismiss} className=\"-my-1 grid size-7 shrink-0 cursor-pointer place-items-center rounded-md border-0 bg-transparent text-current hover:bg-current/10 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ui-accent-text\"><svg aria-hidden viewBox=\"0 0 24 24\" className=\"size-4 stroke-current stroke-2\"><path d=\"M18 6 6 18M6 6l12 12\" /></svg></button>}\n    </div>\n  );\n}\n"
+    }
+  ]
+}
